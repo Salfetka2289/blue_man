@@ -142,7 +142,8 @@ class Player():
             self.jumps-=1
 
     def attacks(self):
-        self.time_attack=4*5
+        if self.time_attack==0:
+            self.time_attack=4*5
     
     def get_hitbox_attack(self):
             hitbox=pygame.Rect(self.x,self.y,110,90)   

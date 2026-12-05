@@ -5,6 +5,7 @@ import lvl
 import goblin
 import share
 import random
+import coin
 pygame.init()
 clock=pygame.time.Clock()
 skrin=pygame.display.set_mode([0,0])
@@ -12,11 +13,15 @@ skrin=pygame.display.set_mode([0,0])
 def load_lvl(): 
     global player
     player=Player.Player()
+    share.player=player
     lvl.load_hitboxes()
     goblin.load_goblins()
+    coin.load_coins()
+
 
 load_lvl()
 share.load_lvl=load_lvl
+
 while True:
     clock.tick(60)
     skrin.fill([0,0,0])
@@ -27,6 +32,9 @@ while True:
         i.render(skrin)
         i.update()
         i.control(player)
+    for i in coin.coins:
+        i.render(skrin)
+        i.update()
     if lvl.shake_timer>0:
         lvl.camerax-=random.randint(-lvl.shake_timer,lvl.shake_timer)/2
         lvl.cameray-=random.randint(-lvl.shake_timer,lvl.shake_timer)/2
@@ -44,13 +52,12 @@ while True:
                 player.jump()
             if i.key==pygame.K_ESCAPE:
                exit()
+            if i.key==pygame.K_l:
+                player.attacks()
         if i.type==pygame.KEYUP:
             if i.key==pygame.K_d:
                 player.right=False
             if i.key==pygame.K_a:
                 player.left=False
-        if i.type==pygame.MOUSEBUTTONDOWN:
-            if i.button==1:
-                player.attacks()
     pygame.display.update()
 

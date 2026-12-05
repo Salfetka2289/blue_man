@@ -9,9 +9,6 @@ shake_timer=0
 
 def render(skrin):
     skrin.blit(image,[0-camerax,0-cameray])
-    for i in hitboxes:
-        pygame.draw.rect(skrin,[255,0,0],i.move(-camerax,-cameray),3)
-
 hitboxes=[]
 
 def load_hitboxes():
